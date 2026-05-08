@@ -1,0 +1,446 @@
+/* =========================
+🌈 VARIABLES
+========================= */
+:root {
+    --bg: #f6f8fb;
+    --white: #ffffff;
+
+    --primary: #4f8cff;
+    --primary-soft: #eaf1ff;
+
+    --success: #34c759;
+    --warning: #ff9f0a;
+    --danger: #ff3b30;
+
+    --text: #1f2937;
+    --text-light: #6b7280;
+
+    --border: #e5e7eb;
+
+    --radius: 14px;
+    --shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+
+/* =========================
+🌍 GLOBAL
+========================= */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: opacity 0.2s ease;
+}
+
+
+/* =========================
+📐 LAYOUT
+========================= */
+.layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    height: 100vh; /* 🔥 evita crecimiento infinito */
+    box-sizing: border-box;
+}
+
+
+/* =========================
+📋 TABLA
+========================= */
+.table-section {
+    width: 50%;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    overflow-y: auto; /* 🔥 también scroll si crece */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead {
+    background: var(--primary-soft);
+}
+
+th {
+    text-align: left;
+    padding: 10px;
+    font-weight: 600;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-light);
+}
+
+tbody tr:hover {
+    background: #f9fbff;
+}
+
+
+/* =========================
+🎯 BOTONES
+========================= */
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+📦 KANBAN (🔥 FIX SCROLL)
+========================= */
+.kanban {
+    width: 50%;
+    display: flex;
+    gap: 14px;
+    height: 100%; /* 🔥 ocupa altura del layout */
+}
+
+
+/* =========================
+📦 COLUMNAS (🔥 SCROLL REAL)
+========================= */
+.column {
+    flex: 1;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto; /* 🔥 CLAVE */
+}
+
+/* 🔥 HEADER FIJO */
+.column h3 {
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 2;
+
+    text-align: center;
+    font-size: 15px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+}
+
+.column[data-status="descartado"] {
+    border-top: 4px solid var(--danger);
+}
+.column[data-status="proceso"] {
+    border-top: 4px solid var(--warning);
+}
+.column[data-status="contratado"] {
+    border-top: 4px solid var(--success);
+}
+
+
+/* =========================
+🧩 CARDS
+========================= */
+.card-emp {
+    background: var(--white);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    cursor: grab;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.card-emp:hover {
+    transform: translateY(-2px);
+}
+
+.card-emp:active {
+    cursor: grabbing;
+    opacity: 0.6;
+}
+
+/* subestado visible */
+.subestado-tag {
+    font-size: 12px;
+    color: var(--primary);
+    margin-top: 4px;
+}
+
+/* progreso mini */
+.mini-progress {
+    font-size: 12px;
+    margin-top: 5px;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+
+/* =========================
+🪟 MODAL
+========================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+/* 🔥 FIX */
+.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: var(--white);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 20px;
+    overflow-y: auto;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.modal-lg {
+    max-width: 1000px;
+}
+
+
+/* =========================
+🔹 GRID
+========================= */
+.modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+
+/* =========================
+🔹 CAMPOS
+========================= */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field label {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+
+/* =========================
+🔹 SECCIONES
+========================= */
+.block-section {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #eef1f5;
+}
+
+.section-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+
+/* =========================
+🔹 CHECKLIST
+========================= */
+.checklist-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.2s;
+    width: 100%;
+}
+
+.check-row input {
+    margin: 0;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.check-row span {
+    flex: 1;
+    text-align: left;
+    color: var(--text);
+}
+
+.check-row:hover {
+    background: #f3f6fb;
+}
+
+
+/* =========================
+🔹 PROGRESO
+========================= */
+.progress-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.progress-wrapper span {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4f8cff, #34c759);
+    transition: width 0.3s ease;
+}
+
+
+/* =========================
+🏠 INDEX
+========================= */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.card button {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+
+/* =========================
+📱 RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .table-section,
+    .kanban {
+        width: 100%;
+        height: auto;
+    }
+
+    .column {
+        max-height: none;
+    }
+
+    .modal-content {
+        max-height: 95vh;
+    }
+}

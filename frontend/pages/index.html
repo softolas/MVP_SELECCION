@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gestión de Empleados</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="title">Gestión de Empleados</h1>
+    <p class="subtitle">Carga individual o masiva</p>
+
+    <div class="grid">
+
+        <!-- 🧾 FORMULARIO -->
+        <div class="card">
+            <h3>Ingreso de empleado</h3>
+
+            <form id="formEmpleado">
+
+                <input name="nombre" placeholder="Nombre completo" required>
+                <input name="cedula" placeholder="Cédula" required>
+                <input name="sede" placeholder="Sede">
+                <input name="sp" placeholder="SP">
+                <input name="celular" placeholder="Celular">
+                <input name="celular_secundario" placeholder="Celular secundario">
+                <input name="fecha_expedicion" placeholder="Fecha expedición">
+                <input name="proceso" placeholder="Proceso">
+                <input name="funcion" placeholder="Función">
+                <input name="referido" placeholder="Referido">
+                <input name="observacion" placeholder="Observación">
+
+                <button type="submit">Guardar</button>
+
+            </form>
+        </div>
+
+        <!-- 📊 ACCIONES -->
+        <div class="card">
+
+            <h3>Carga masiva</h3>
+
+            <input type="file" id="fileInput">
+            <button onclick="uploadFile()">Subir Excel</button>
+
+            <hr>
+
+            <h3>Acciones</h3>
+
+            <a href="list.html" class="btn-secondary">Ver listado de empleados</a>
+
+            <div id="result"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/app.js"></script>
+
+</body>
+</html>

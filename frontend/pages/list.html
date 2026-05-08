@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Listado</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+<div>
+    <button onclick="goToArchived()" style="margin-bottom:10px;">
+        📁  Ver Archivados
+    </button>
+</div>
+
+<div class="layout">
+
+    <!-- 📋 TABLA -->
+    <div class="table-section">
+        <h2>Bandeja de entrada</h2>
+
+        <table id="employeeTable">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Cédula</th>
+                    <th>Sede</th>
+                    <th>Celular</th>
+                    <th>Proceso</th>
+                    <th>Función</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    
+    
+
+    <!-- 📦 KANBAN -->
+    <div class="kanban">
+
+        <div class="column"
+             data-status="descartado"
+             ondragover="allowDrop(event)"
+             ondrop="handleDrop(event, 'descartado')">
+            <h3>Descartado</h3>
+        </div>
+
+        <div class="column"
+             data-status="proceso"
+             ondragover="allowDrop(event)"
+             ondrop="handleDrop(event, 'proceso')">
+            <h3>En Proceso</h3>
+        </div>
+
+        <div class="column"
+             data-status="contratado"
+             ondragover="allowDrop(event)"
+             ondrop="handleDrop(event, 'contratado')">
+            <h3>Contratado</h3>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- 🧾 MODAL DE EDICIÓN -->
+<!-- ========================= -->
+<div id="modal" class="modal hidden">
+
+    <div class="modal-content modal-lg">
+
+        <h3>Detalle del empleado</h3>
+
+        <!-- 🔹 DATOS BASE -->
+        <div class="modal-grid">
+
+            <div class="field">
+                <label>Nombre</label>
+                <input id="m_nombre">
+            </div>
+
+            <div class="field">
+                <label>Cédula</label>
+                <input id="m_cedula">
+            </div>
+
+            <div class="field">
+                <label>Sede</label>
+                <input id="m_sede">
+            </div>
+
+            <div class="field">
+                <label>Celular</label>
+                <input id="m_celular">
+            </div>
+
+            <div class="field">
+                <label>Proceso</label>
+                <input id="m_proceso">
+            </div>
+
+            <div class="field">
+                <label>Función</label>
+                <input id="m_funcion">
+            </div>
+
+        </div>
+
+        <!-- 🔹 OBSERVACIÓN -->
+        <div class="field">
+            <label>Observación</label>
+            <textarea id="m_observacion"></textarea>
+        </div>
+
+        <!-- 🔥 SUBESTADO -->
+        <div id="subestadoContainer" class="block-section"></div>
+
+        <!-- 🔥 CHECKLIST -->
+        <div id="checklistContainer" class="block-section"></div>
+
+        <!-- 🔥 EXTRA (FECHA + ARCHIVADO) -->
+        <div id="extraContainer" class="block-section"></div>
+
+        <!-- 🔥 PROGRESO -->
+        <div id="progressContainer" class="block-section"></div>
+
+        <!-- 🔹 ACCIONES -->
+        <div class="modal-actions">
+            <button onclick="saveEmployee()">💾 Guardar</button>
+            <button onclick="moveToNuevo()">↩️ Bandeja</button>
+            <button onclick="deleteFromModal()">🗑 Eliminar</button>
+            <button onclick="closeModal()">Cerrar</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/list.js"></script>
+
+</body>
+</html>

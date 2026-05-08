@@ -1,0 +1,17 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+.env
+
+# Base de Datos (SQLite)
+*.sqlite3
+*.db
+
+# Otros
+.DS_Store
+node_modules/
